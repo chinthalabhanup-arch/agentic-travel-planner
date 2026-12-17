@@ -1,6 +1,10 @@
+import os
 import streamlit as st
 import requests as r
-be_loc="http://127.0.0.1:8000"
+be_loc = os.getenv(
+    "BACKEND_URL",
+    "http://127.0.0.1:8000"
+)
 
 st.title("🛩️AI TRAVEL PLANNER")
 
