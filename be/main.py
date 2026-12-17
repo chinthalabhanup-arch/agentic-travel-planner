@@ -7,8 +7,24 @@ load_dotenv()
 
 f_obj=FastAPI()   #crating fast api object
 
-llm = ChatGroq(model="llama-3.1-8b-instant",api_key=os.getenv("api_key")
+# llm = ChatGroq(model="llama-3.1-8b-instant",api_key=os.getenv("api_key")
 
+# )
+@f_obj.get("/")
+def home():
+    return {
+        "message": "AI Travel Planner API is running!",
+        "status": "success"
+    }
+
+GROQ_API_KEY = os.getenv("api_key")
+
+if not GROQ_API_KEY:
+    raise ValueError("Groq API key is missing!")
+
+llm = ChatGroq(
+    model="openai/gpt-oss-20b",
+    api_key=os.getenv("api_key")
 )
 
 
